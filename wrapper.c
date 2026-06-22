@@ -4,7 +4,9 @@
 #include <git2/sys/odb_backend.h>
 #include <git2/sys/refdb_backend.h>
 #include <git2/sys/cred.h>
+#if (LIBGIT2_VER_MAJOR > 1) || (LIBGIT2_VER_MAJOR == 1 && LIBGIT2_VER_MINOR >= 9)
 #include <git2/sys/errors.h>
+#endif
 
 // There are two ways in which to declare a callback:
 //
