@@ -6,6 +6,10 @@ package git
 #include <git2.h>
 #include <git2/sys/cred.h>
 
+static void set_update_fetchhead(git_fetch_options *opts, int v) {
+	opts->update_fetchhead = v;
+}
+
 extern void _go_git_populate_remote_callbacks(git_remote_callbacks *callbacks);
 */
 import "C"
@@ -983,7 +987,10 @@ func populateFetchOptions(copts *C.git_fetch_options, opts *FetchOptions, errorT
 	}
 	populateRemoteCallbacks(&copts.callbacks, &opts.RemoteCallbacks, errorTarget)
 	copts.prune = C.git_fetch_prune_t(opts.Prune)
-	copts.update_fetchhead = ucbool(opts.UpdateFetchhead)
+
+	// use the helper. the update_fetchhead is signed on libgit2 1.5 but unsigined on 1.9
+	//copts.update_fetchhead = ucbool(opts.UpdateFetchhead)
+	C.set_update_fetchhead(copts, C.int(ucbool(opts.UpdateFetchhead)))
 	copts.download_tags = C.git_remote_autotag_option_t(opts.DownloadTags)
 
 	copts.custom_headers = C.git_strarray{
