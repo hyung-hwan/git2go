@@ -1,4 +1,5 @@
-module github.com/libgit2/git2go/v34
+//module github.com/libgit2/git2go/v34
+module git2go
 
 go 1.13
 
